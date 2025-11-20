@@ -1,10 +1,14 @@
 #ifndef THEMEMANAGER_H
 #define THEMEMANAGER_H
 
-class ThemeManager
-{
+#include <QString>
+
+class ThemeManager {
 public:
-    ThemeManager();
+    static ThemeManager& instance();
+
+    QString lightTheme();
+    QString darkTheme();
 };
 
 #endif // THEMEMANAGER_H

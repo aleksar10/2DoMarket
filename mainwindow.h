@@ -2,22 +2,44 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include <QPushButton>
+#include <QStackedWidget>
+#include <QVBoxLayout>
 
-QT_BEGIN_NAMESPACE
-namespace Ui {
-class MainWindow;
-}
-QT_END_NAMESPACE
+#include "tabs/hometab.h"
+#include "tabs/shoptab.h"
+#include "tabs/carttab.h"
+#include "tabs/settingstab.h"
+#include "tabs/historytab.h"
 
-class MainWindow : public QMainWindow
-{
+class MainWindow : public QMainWindow {
     Q_OBJECT
 
 public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
 
-private:
-    Ui::MainWindow *ui;
+    QWidget* central;
+    QVBoxLayout* mainLayout;
+    QStackedWidget* stackedWidget;
+
+    QPushButton* menuButton;
+
+    HomeTab* homeTab;
+    ShopTab* shopTab;
+    CartTab* cartTab;
+    SettingsTab* settingsTab;
+    HistoryTab* historyTab;
+
+    void setupUi();
+    void setupMenuButton();
+    void setupTabs();
+
+private slots:
+    void showHomeTab();
+    void showShopTab();
+    void showCartTab();
+    void showSettingsTab();
+    void showHistoryTab();
 };
 #endif // MAINWINDOW_H
