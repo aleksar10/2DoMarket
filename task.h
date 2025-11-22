@@ -5,15 +5,25 @@
 #include <QJsonObject>
 
 class Task {
-public:
+private:
     QString name;
     QString description;
     bool completed;
-    bool Priority;
+    bool priority;
 
-    //konstruktor domyslny z boolami na false;
+public:
+    Task();
+    Task(QString& name, QString& description);
 
-    Task(const QString& name, const QString& description);// tu trzeba tez ustawic boole
+    QString getName();
+    QString getDescription();
+    bool isCompleted();
+    bool isPriority();
+
+    void setName(QString& newName);
+    void setDescription(QString& newDescription);
+    void setCompleted(bool completed);
+    void setPriority(bool completed);
 };
 
 #endif // TASK_H

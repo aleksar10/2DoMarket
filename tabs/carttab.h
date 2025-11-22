@@ -11,9 +11,6 @@
 class CartTab : public QWidget, public ISettingsObserver {
     Q_OBJECT
 
-public:
-    CartTab(QWidget* parent = nullptr);
-
 private:
     QVBoxLayout* layout;
     QScrollArea* scrollArea;
@@ -27,8 +24,8 @@ private slots:
     void checkout();
 
 public:
-    bool saveToJson(const QString& path);
-    bool loadFromJson(const QString& path);
+    bool saveToJson(QString& path);
+    bool loadFromJson(QString& path);
 
     void themeChanged() override;
 };

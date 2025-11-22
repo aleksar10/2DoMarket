@@ -19,6 +19,7 @@ private:
     QLabel* motivationalQuoteLabel;
 
     void setupUi();
+    void refreshUi();
 };
 
 #endif // HOMETAB_H

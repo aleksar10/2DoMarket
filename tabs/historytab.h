@@ -12,7 +12,6 @@ class HistoryTab : public QWidget, public ISettingsObserver {
     Q_OBJECT
 
 public:
-    HistoryTab(QWidget* parent = nullptr);
     void themeChanged() override;
 
 private:

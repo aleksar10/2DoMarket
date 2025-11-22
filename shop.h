@@ -13,12 +13,10 @@ private:
     QVector<Task*> tasks;
 
 public:
+    Shop();
     void addTask(Task* task);
     void editTask(int index, Task* updated);
     void removeTask(int index);
-
-    bool saveToJson(QString& path);
-    bool loadFromJson(QString& path);
 
     void setSortStrategy(ISortStrategy* strategy);
     void sortTasks();

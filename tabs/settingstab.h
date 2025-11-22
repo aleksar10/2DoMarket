@@ -11,7 +11,6 @@ class SettingsTab : public QWidget, public ISettingsObserver {
     Q_OBJECT
 
 public:
-    SettingsTab(QWidget* parent = nullptr);
     void themeChanged() override;
 
 private:
@@ -20,7 +19,9 @@ private:
     QPushButton* saveButton;
 
     void setupUi();
-    void connectSignals();
+    void refreshUi();
+    bool saveToJson(QString& path);
+    bool loadFromJson(QString& path);
 };
 
 #endif // SETTINGSTAB_H
