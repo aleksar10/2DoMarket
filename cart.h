@@ -10,6 +10,7 @@ private:
     QVector<Task*> purchased;
 public:
 
+    Cart();
     void add(Task* task);
     void remove(Task* task);
     void clear();

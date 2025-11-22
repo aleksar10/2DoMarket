@@ -20,17 +20,17 @@ private:
     Shop* shop;
 
     void setupUi();
-    void connectSignals();
+    void refreshUi();
 
 public:
-    ShopTab(QWidget* parent = nullptr);
-    bool saveToJson(const QString& path);
-    bool loadFromJson(const QString& path);
+    bool saveToJson(QString& path);
+    bool loadFromJson(QString& path);
     void themeChanged() override;
 
 public slots:
     void addTask();
     void editTask(Task* task);
+    void removeTask(Task* task);
 };
 
 #endif // SHOPTAB_H

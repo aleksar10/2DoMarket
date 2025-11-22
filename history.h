@@ -12,8 +12,9 @@ struct HistoryRecord {
 
 class History {
 public:
+    History();
     QVector<HistoryRecord*> records;
-    //jakis string z path? i zeby nie przekazywac w ...database
+    //Qstring /w string path??
 
     void addRecord(QString* taskName);
     bool saveToDatabase(QString* path);

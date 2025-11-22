@@ -10,11 +10,10 @@ class Settings {
 
 private:
     vector<ISettingsObserver*> observers;
-public:
     QString theme;
+public:
 
-    bool saveToJson(QString& path);
-    bool loadFromJson(QString& path);
+    Settings();
 
     void addObserver(ISettingsObserver* observer);
     void removeObserver(ISettingsObserver* observer);
