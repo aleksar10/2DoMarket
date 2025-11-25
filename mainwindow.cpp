@@ -6,7 +6,6 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
     setupUi();
 }
 
-
 void MainWindow::setupUi() {
     central = new QWidget(this);
     mainLayout = new QVBoxLayout(central);
@@ -30,12 +29,27 @@ void MainWindow::setupUi() {
     connect(homeButton, &QPushButton::clicked, this, &MainWindow::showHomeTab);
 }
 
+void MainWindow::setupTabs() {
+
+}
+
+void MainWindow::setupMenuButton() {
+
+
+}
+
 void MainWindow::showHomeTab() {
     stackedWidget->setCurrentWidget(homeTab);
 }
+void MainWindow::showShopTab() {
 
+}
+void MainWindow::showCartTab() {
 
-void MainWindow::showShopTab() {}
-void MainWindow::showCartTab() {}
-void MainWindow::showSettingsTab() {}
-void MainWindow::showHistoryTab() {}
+}
+void MainWindow::showSettingsTab() {
+
+}
+void MainWindow::showHistoryTab() {
+
+}

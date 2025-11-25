@@ -1,10 +1,15 @@
 #ifndef SORTBYNAMEASC_H
 #define SORTBYNAMEASC_H
 
-class SortByNameAsc
-{
+#include "ISortStrategy.h"
+#include <algorithm>
+
+class SortByNameAsc : public ISortStrategy {
+private:
+    static bool compare(Task* a, Task* b);
+
 public:
-    SortByNameAsc();
+    void sort(QVector<Task*>& tasks) override;
 };
 
 #endif // SORTBYNAMEASC_H

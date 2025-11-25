@@ -8,6 +8,7 @@ class Task {
 private:
     QString name;
     QString description;
+    int price;
     bool completed;
     bool priority;
 
@@ -17,11 +18,13 @@ public:
 
     QString getName();
     QString getDescription();
+    int getPrice();
     bool isCompleted();
     bool isPriority();
 
     void setName(QString& newName);
     void setDescription(QString& newDescription);
+    void setPrice(int newPrice);
     void setCompleted(bool completed);
     void setPriority(bool completed);
 };

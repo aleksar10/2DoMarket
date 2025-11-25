@@ -4,12 +4,9 @@
 #include <QVector>
 #include <QString>
 #include "task.h"
-#include "ISortStrategy.h"
-#include "ITaskIterator.h"
 
-class Shop{
+class Shop {
 private:
-    ISortStrategy* sortStrategy = nullptr;
     QVector<Task*> tasks;
 
 public:
@@ -18,12 +15,7 @@ public:
     void editTask(int index, Task* updated);
     void removeTask(int index);
 
-    void setSortStrategy(ISortStrategy* strategy);
     void sortTasks();
-
-    ITaskIterator* createPriceRangeIterator(double min, double max);
-    ITaskIterator* createPriorityIterator(bool onlyPriority);
-    ITaskIterator* createSubstringIterator(QString& substring);
 };
 
 #endif // SHOP_H
