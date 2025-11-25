@@ -12,16 +12,22 @@ void ShopTab::removeTask(Task* task) {
 
 }
 
-void ShopTab::setupUi() {
-
+void ShopTab::sortTasks() {
+    refreshUi();
 }
 
-void ShopTab::refreshUi() {
-
+void ShopTab::setSortStrategy(ISortStrategy* strategy) {
+    sortStrategy = strategy;
 }
 
-void ShopTab::themeChanged() {
-
+ITaskIterator* ShopTab::createPriceRangeIterator(double min, double max) {
+    return nullptr;
+}
+ITaskIterator* ShopTab::createPriorityIterator(bool onlyPriority) {
+    return nullptr;
+}
+ITaskIterator* ShopTab::createSubstringIterator(QString& substring) {
+    return nullptr;
 }
 
 bool ShopTab::loadFromJson(QString& path) {
@@ -30,5 +36,17 @@ bool ShopTab::loadFromJson(QString& path) {
 
 bool ShopTab::saveToJson(QString& path) {
     return true;
+}
+
+void ShopTab::themeChanged() {
+
+}
+
+void ShopTab::setupUi() {
+
+}
+
+void ShopTab::refreshUi() {
+
 }
 

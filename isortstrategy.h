@@ -8,7 +8,7 @@ class ISortStrategy {
 public:
     ISortStrategy();
     virtual ~ISortStrategy() = default;
-    virtual void sort(QVector<Task*>& tasks) = 0;
+    virtual void sort(QVector<Task*>& tasks) =0;
 };
 
 #endif // ISORTSTRATEGY_H

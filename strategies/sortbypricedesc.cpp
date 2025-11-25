@@ -1,3 +1,9 @@
-#include "sortbypricedesc.h"
+#include "SortByPriceDesc.h"
 
-SortByPriceDesc::SortByPriceDesc() {}
+bool SortByPriceDesc::compare(Task* a, Task* b) {
+    return a->getPrice() > b->getPrice();
+}
+
+void SortByPriceDesc::sort(QVector<Task*>& tasks) {
+    std::sort(tasks.begin(), tasks.end(), SortByPriceDesc::compare);
+}

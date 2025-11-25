@@ -1,10 +1,15 @@
 #ifndef SORTBYNOPRIORITYFIRST_H
 #define SORTBYNOPRIORITYFIRST_H
 
-class SortByNoPriorityFirst
-{
+#include "ISortStrategy.h"
+#include <algorithm>
+
+class SortByNoPriorityFirst : public ISortStrategy {
+private:
+    static bool compare(Task* a, Task* b);
+
 public:
-    SortByNoPriorityFirst();
+    void sort(QVector<Task*>& tasks) override;
 };
 
 #endif // SORTBYNOPRIORITYFIRST_H

@@ -6,7 +6,7 @@ HomeTab::HomeTab(QWidget* parent) : QWidget(parent) {
     welcomeLabel = new QLabel("Welcome to 2DoMarket!", this);
 
     layout->addWidget(welcomeLabel);
-    layout->addWidget(motivationalQuoteLabel);
+    //layout->addWidget(motivationalQuoteLabel);
 
     setLayout(layout);
 }
