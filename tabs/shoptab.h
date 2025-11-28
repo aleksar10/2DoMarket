@@ -12,9 +12,9 @@
 #include "ITaskIterator.h"
 #include "ISortStrategy.h"
 
+
 class ShopTab : public QWidget, public ISettingsObserver {
     Q_OBJECT
-
 private:
     QVBoxLayout* layout;
     QScrollArea* scrollArea;
@@ -38,7 +38,7 @@ public slots:
     void setSortStrategy(ISortStrategy* strategy);
 
     ITaskIterator* createPriceRangeIterator(double min, double max);
-    ITaskIterator* createPriorityIterator(bool onlyPriority);
+    ITaskIterator* createPriorityIterator();
     ITaskIterator* createSubstringIterator(QString& substring);
 };
 

@@ -1,10 +1,20 @@
 #ifndef SUBSTRINGITERATOR_H
 #define SUBSTRINGITERATOR_H
 
-class SubstringIterator
-{
+#include "ITaskIterator.h"
+#include <QString>
+
+class SubstringIterator : public ITaskIterator {
+private:
+    QVector<Task*> tasks;
+    int currentIndex = 0;
+    QString substring;
+
 public:
-    SubstringIterator();
+    SubstringIterator(QVector<Task*> tasks, QString& substring);
+
+    bool hasNext() override;
+    Task* next() override;
 };
 
-#endif // SUBSTRINGITERATOR_H
+#endif
