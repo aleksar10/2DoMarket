@@ -11,6 +11,10 @@ void Shop::removeTask(int index) {
 
 }
 
+QVector<Task*> Shop::getTasks() {
+    return tasks;
+}
+
 void Shop::sortTasks() {
 
 }

@@ -1,16 +1,17 @@
 #include "cart.h"
 
-Cart::Cart() {}
-
 void Cart::add(Task* task) {
-
+    purchased.append(task);
 }
-void Cart::remove(Task* task){
 
+void Cart::remove(Task* task) {
+    purchased.removeOne(task);
 }
-void Cart::clear(){
 
+void Cart::clear() {
+    purchased.clear();
 }
-QVector<Task*>* Cart::getPurchased(){
-    return nullptr;
+
+QVector<Task*> Cart::getPurchased() {
+    return purchased;
 }

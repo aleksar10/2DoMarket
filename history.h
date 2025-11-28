@@ -7,6 +7,7 @@
 
 struct HistoryRecord {
     QString taskName;
+    long purchaseId;
     QDateTime date;
 };
 
@@ -14,9 +15,8 @@ class History {
 public:
     History();
     QVector<HistoryRecord*> records;
-    //Qstring /w string path??
 
-    void addRecord(QString* taskName);
+    void addRecord(QString* taskName, long purchaseId);
     bool saveToDatabase(QString* path);
     bool loadFromDatabase(QString* path);
 };

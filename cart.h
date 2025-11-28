@@ -6,15 +6,13 @@
 
 class Cart {
 private:
-
     QVector<Task*> purchased;
-public:
 
-    Cart();
+public:
     void add(Task* task);
     void remove(Task* task);
     void clear();
-    QVector<Task*>* getPurchased();
+    QVector<Task*> getPurchased();
 };
 
 #endif // CART_H

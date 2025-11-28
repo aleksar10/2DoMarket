@@ -1,10 +1,18 @@
 #ifndef PRIORITYITERATOR_H
 #define PRIORITYITERATOR_H
 
-class PriorityIterator
-{
+#include "ITaskIterator.h"
+
+class PriorityIterator : public ITaskIterator {
+private:
+    QVector<Task*> tasks;
+    int currentIndex = 0;
+
 public:
-    PriorityIterator();
+    PriorityIterator(QVector<Task*> tasks);
+
+    bool hasNext() override;
+    Task* next() override;
 };
 
-#endif // PRIORITYITERATOR_H
+#endif

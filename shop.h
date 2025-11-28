@@ -14,6 +14,7 @@ public:
     void addTask(Task* task);
     void editTask(int index, Task* updated);
     void removeTask(int index);
+    QVector<Task*> getTasks();
 
     void sortTasks();
 };
