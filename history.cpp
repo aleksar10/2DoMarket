@@ -2,7 +2,7 @@
 
 History::History() {}
 
-void History::addRecord(QString* taskName) {
+void History::addRecord(QString* taskName, long purchaseId) {
 
 }
 bool History::saveToDatabase(QString* path){

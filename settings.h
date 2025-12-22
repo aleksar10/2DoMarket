@@ -11,8 +11,8 @@ class Settings {
 private:
     vector<ISettingsObserver*> observers;
     QString theme;
-public:
 
+public:
     Settings();
 
     void addObserver(ISettingsObserver* observer);

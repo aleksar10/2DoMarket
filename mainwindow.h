@@ -15,6 +15,13 @@
 class MainWindow : public QMainWindow {
     Q_OBJECT
 
+private slots:
+    void showHomeTab();
+    void showShopTab();
+    void showCartTab();
+    void showSettingsTab();
+    void showHistoryTab();
+
 public:
     MainWindow(QWidget *parent = nullptr);
 
@@ -33,12 +40,5 @@ public:
     void setupUi();
     void setupMenuButton();
     void setupTabs();
-
-private slots:
-    void showHomeTab();
-    void showShopTab();
-    void showCartTab();
-    void showSettingsTab();
-    void showHistoryTab();
 };
 #endif // MAINWINDOW_H

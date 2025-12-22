@@ -11,13 +11,11 @@
 class HistoryTab : public QWidget, public ISettingsObserver {
     Q_OBJECT
 
-public:
-    void themeChanged() override;
-
 private:
     QVBoxLayout* layout;
     QScrollArea* scrollArea;
     QTableWidget* historyTable;
+
     History* history;
 
     void setupUi();
@@ -25,5 +23,7 @@ private:
     void loadFromDatabase();
     void saveToDatabase();
 
+public:
+    void themeChanged() override;
 };
 #endif // HISTORYTAB_H

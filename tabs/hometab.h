@@ -9,10 +9,6 @@
 class HomeTab : public QWidget, public ISettingsObserver {
     Q_OBJECT
 
-public:
-    HomeTab(QWidget* parent = nullptr);
-    void themeChanged() override;
-
 private:
     QVBoxLayout* layout;
     QLabel* welcomeLabel;
@@ -20,6 +16,10 @@ private:
 
     void setupUi();
     void refreshUi();
+
+public:
+    HomeTab(QWidget* parent = nullptr);
+    void themeChanged() override;
 };
 
 #endif // HOMETAB_H

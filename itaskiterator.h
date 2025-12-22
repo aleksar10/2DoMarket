@@ -6,7 +6,6 @@
 class ITaskIterator {
 public:
     ITaskIterator();
-    virtual ~ITaskIterator() = default;
     virtual bool hasNext() = 0;
     virtual Task* next() = 0;
 };
