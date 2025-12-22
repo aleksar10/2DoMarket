@@ -12,7 +12,7 @@ private:
 public:
     Shop();
     void addTask(Task* task);
-    void editTask(int index, Task* updated);
+    void editTask(int index, Task* toEdit);
     void removeTask(int index);
     QVector<Task*> getTasks();
 

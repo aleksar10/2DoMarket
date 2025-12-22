@@ -15,19 +15,20 @@ private:
     QVBoxLayout* layout;
     QScrollArea* scrollArea;
     QPushButton* checkoutButton;
+
     Cart* cart;
 
     void setupUi();
     void refreshUi();
-
-private slots:
-    void checkout();
 
 public:
     bool saveToJson(QString& path);
     bool loadFromJson(QString& path);
 
     void themeChanged() override;
+
+private slots:
+    void checkout();
 };
 
 #endif // CARTTAB_H

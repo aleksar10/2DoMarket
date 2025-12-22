@@ -12,13 +12,13 @@
 #include "ITaskIterator.h"
 #include "ISortStrategy.h"
 
-
 class ShopTab : public QWidget, public ISettingsObserver {
     Q_OBJECT
 private:
     QVBoxLayout* layout;
     QScrollArea* scrollArea;
     QPushButton* addTaskButton;
+
     Shop* shop;
     ISortStrategy* sortStrategy = nullptr;
 
