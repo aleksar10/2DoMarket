@@ -1,21 +1,28 @@
 #include "shop.h"
 
-Shop::Shop() {}
 void Shop::addTask(Task* task) {
-
+    tasks.append(task);
 }
-void Shop::editTask(int index, Task* updated) {
 
+Task* Shop::transferToCart(int index) {
+    Task* task = tasks[index];
+    tasks.removeAt(index);
+    return task;
 }
+
+void Shop::returnFromCart(Task* task) {
+    tasks.append(task);
+}
+
+void Shop::editTask(int index, Task* toEdit) {
+    tasks[index] = toEdit;
+}
+
 void Shop::removeTask(int index) {
-
+    tasks.removeAt(index);
 }
 
 QVector<Task*> Shop::getTasks() {
     return tasks;
-}
-
-void Shop::sortTasks() {
-
 }
 

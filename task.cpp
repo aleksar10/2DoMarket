@@ -3,13 +3,15 @@
 Task::Task() {
     name = "";
     description = "";
+    price = 0;
     completed = false;
     priority = false;
 }
 
-Task::Task(QString& newName, QString& newDescription) {
+Task::Task(QString newName, QString newDescription, int newPrice) {
     name = newName;
     description = newDescription;
+    price = newPrice;
     completed = false;
     priority = false;
 }

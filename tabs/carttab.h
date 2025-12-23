@@ -6,6 +6,7 @@
 #include <QScrollArea>
 #include <QPushButton>
 #include "../cart.h"
+#include "shop.h"
 #include "isettingsobserver.h"
 
 class CartTab : public QWidget, public ISettingsObserver {
@@ -14,21 +15,28 @@ class CartTab : public QWidget, public ISettingsObserver {
 private:
     QVBoxLayout* layout;
     QScrollArea* scrollArea;
+    QWidget* scrollContent;
+    QVBoxLayout* scrollLayout;
     QPushButton* checkoutButton;
 
     Cart* cart;
+    Shop* shop;
 
     void setupUi();
     void refreshUi();
 
+private slots:
+    void checkout();
+
 public:
+    CartTab(Cart* cart, Shop* shop, QWidget* parent = nullptr);
+    void addTask(Task* task);
+
     bool saveToJson(QString& path);
     bool loadFromJson(QString& path);
 
     void themeChanged() override;
 
-private slots:
-    void checkout();
 };
 
 #endif // CARTTAB_H

@@ -5,6 +5,8 @@
 #include <QPushButton>
 #include <QStackedWidget>
 #include <QVBoxLayout>
+#include <QMenu>
+#include <QAction>
 
 #include "tabs/hometab.h"
 #include "tabs/shoptab.h"
@@ -36,6 +38,9 @@ public:
     CartTab* cartTab;
     SettingsTab* settingsTab;
     HistoryTab* historyTab;
+
+    Shop* shop;
+    Cart* cart;
 
     void setupUi();
     void setupMenuButton();

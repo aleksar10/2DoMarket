@@ -10,8 +10,7 @@ private:
 
 public:
     void add(Task* task);
-    void remove(Task* task);
-    void clear();
+    Task* remove(int index);
     QVector<Task*> getPurchased();
 };
 

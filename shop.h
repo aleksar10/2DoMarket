@@ -10,13 +10,13 @@ private:
     QVector<Task*> tasks;
 
 public:
-    Shop();
     void addTask(Task* task);
+    Task* transferToCart(int idx);
+    void returnFromCart(Task* task);
+
     void editTask(int index, Task* toEdit);
     void removeTask(int index);
     QVector<Task*> getTasks();
-
-    void sortTasks();
 };
 
 #endif // SHOP_H
