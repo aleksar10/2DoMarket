@@ -21,6 +21,8 @@ void CartTab::setupUi() {
 
     layout->addWidget(scrollArea);
     layout->addWidget(checkoutButton);
+
+    connect(cart, &Cart::cartUpdated, this, &CartTab::refreshUi);
 }
 
 void CartTab::refreshUi() {
@@ -51,7 +53,7 @@ void CartTab::checkout() {
     }
     QMessageBox::information(this, "Checkout", QString("You have completed %1 tasks and spent %2 time!")
                                                    .arg(cart->getPurchased().size()).arg(total));
-    //cart->clear();
+    cart->clear();
     refreshUi();
 }
 
