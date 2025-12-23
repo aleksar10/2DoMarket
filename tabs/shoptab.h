@@ -6,8 +6,9 @@
 #include <QScrollArea>
 #include <QPushButton>
 #include <QVector>
-#include "../task.h"
-#include "../shop.h"
+#include "task.h"
+#include "shop.h"
+#include "cart.h"
 #include "isettingsobserver.h"
 #include "ITaskIterator.h"
 #include "ISortStrategy.h"
@@ -15,23 +16,29 @@
 class ShopTab : public QWidget, public ISettingsObserver {
     Q_OBJECT
 private:
-    QVBoxLayout* layout;
+    QVBoxLayout* mainLayout;
     QScrollArea* scrollArea;
+    QWidget* scrollContent;
+    QVBoxLayout* scrollLayout;
+
     QPushButton* addTaskButton;
 
     Shop* shop;
+    Cart* cart;
     ISortStrategy* sortStrategy = nullptr;
 
     void setupUi();
     void refreshUi();
 
 public:
+    ShopTab(Shop* shop, Cart* cart, QWidget* parent = nullptr);
     bool saveToJson(QString& path);
     bool loadFromJson(QString& path);
     void themeChanged() override;
 
 public slots:
     void addTask();
+    void addToCart(int idx);
     void editTask(Task* task);
     void removeTask(Task* task);
     void sortTasks();

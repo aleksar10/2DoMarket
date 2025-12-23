@@ -14,7 +14,7 @@ private:
 
 public:
     Task();
-    Task(QString& name, QString& description);
+    Task(QString name, QString description, int price);
 
     QString getName();
     QString getDescription();
@@ -26,7 +26,7 @@ public:
     void setDescription(QString& newDescription);
     void setPrice(int newPrice);
     void setCompleted(bool completed);
-    void setPriority(bool completed);
+    void setPriority(bool priority);
 };
 
 #endif // TASK_H

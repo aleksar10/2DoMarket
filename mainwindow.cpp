@@ -1,8 +1,16 @@
 #include "mainwindow.h"
 #include <QHBoxLayout>
-#include <QWidget>
 
 MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
+    shop = new Shop();
+    cart = new Cart();
+
+    homeTab = new HomeTab(this);
+    shopTab = new ShopTab(shop, cart, this);
+    cartTab = new CartTab(cart, shop, this);
+    //settingsTab = new SettingsTab(this);
+    //historyTab = new HistoryTab(this);
+
     setupUi();
 }
 
@@ -11,45 +19,65 @@ void MainWindow::setupUi() {
     mainLayout = new QVBoxLayout(central);
 
     QHBoxLayout* menuLayout = new QHBoxLayout();
-    QPushButton* homeButton = new QPushButton("Menu", this);
-    menuLayout->addWidget(homeButton);
-
+    menuButton = new QPushButton("Menu", this);
+    menuLayout->addWidget(menuButton);
     mainLayout->addLayout(menuLayout);
 
     stackedWidget = new QStackedWidget(this);
-
-    homeTab = new HomeTab(this);
-    stackedWidget->addWidget(homeTab);
-
+    setupTabs();
     mainLayout->addWidget(stackedWidget);
 
     setCentralWidget(central);
 
+    setupMenuButton();
+    resize(1000, 1000);
     stackedWidget->setCurrentWidget(homeTab);
-    connect(homeButton, &QPushButton::clicked, this, &MainWindow::showHomeTab);
 }
 
 void MainWindow::setupTabs() {
-
+    stackedWidget->addWidget(homeTab);
+    stackedWidget->addWidget(shopTab);
+    stackedWidget->addWidget(cartTab);
+    //stackedWidget->addWidget(settingsTab);
+    //stackedWidget->addWidget(historyTab);
 }
 
 void MainWindow::setupMenuButton() {
+    QMenu* menu = new QMenu(this);
 
+    QAction* homeAction = new QAction("Home", this);
+    QAction* shopAction = new QAction("Shop", this);
+    QAction* cartAction = new QAction("Cart", this);
+    QAction* settingsAction = new QAction("Settings", this);
+    QAction* historyAction = new QAction("History", this);
 
+    menu->addAction(homeAction);
+    menu->addAction(shopAction);
+    menu->addAction(cartAction);
+    menu->addAction(settingsAction);
+    menu->addAction(historyAction);
+
+    menuButton->setMenu(menu);
+
+    connect(homeAction, &QAction::triggered, this, &MainWindow::showHomeTab);
+    connect(shopAction, &QAction::triggered, this, &MainWindow::showShopTab);
+    connect(cartAction, &QAction::triggered, this, &MainWindow::showCartTab);
+    connect(settingsAction, &QAction::triggered, this, &MainWindow::showSettingsTab);
+    connect(historyAction, &QAction::triggered, this, &MainWindow::showHistoryTab);
 }
 
 void MainWindow::showHomeTab() {
     stackedWidget->setCurrentWidget(homeTab);
 }
 void MainWindow::showShopTab() {
-
+    stackedWidget->setCurrentWidget(shopTab);
 }
 void MainWindow::showCartTab() {
-
+    stackedWidget->setCurrentWidget(cartTab);
 }
 void MainWindow::showSettingsTab() {
-
+   // stackedWidget->setCurrentWidget(settingsTab);
 }
 void MainWindow::showHistoryTab() {
-
+   // stackedWidget->setCurrentWidget(historyTab);
 }
