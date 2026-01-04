@@ -22,6 +22,7 @@ private:
     Cart* cart;
     Shop* shop;
 
+    QWidget* createCartTaskWidget(Task* task, int index);
     void setupUi();
     void refreshUi();
 

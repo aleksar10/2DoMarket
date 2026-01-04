@@ -2,6 +2,7 @@
 
 void Shop::addTask(Task* task) {
     tasks.append(task);
+    emit shopUpdated();
 }
 
 Task* Shop::transferToCart(int index) {
@@ -12,6 +13,7 @@ Task* Shop::transferToCart(int index) {
 
 void Shop::returnFromCart(Task* task) {
     tasks.append(task);
+    emit shopUpdated();
 }
 
 void Shop::editTask(int index, Task* toEdit) {
@@ -25,4 +27,3 @@ void Shop::removeTask(int index) {
 QVector<Task*> Shop::getTasks() {
     return tasks;
 }
-

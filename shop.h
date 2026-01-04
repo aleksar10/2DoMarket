@@ -5,7 +5,8 @@
 #include <QString>
 #include "task.h"
 
-class Shop {
+class Shop : public QObject {
+    Q_OBJECT
 private:
     QVector<Task*> tasks;
 
@@ -17,6 +18,9 @@ public:
     void editTask(int index, Task* toEdit);
     void removeTask(int index);
     QVector<Task*> getTasks();
+
+signals:
+    void shopUpdated();
 };
 
 #endif // SHOP_H

@@ -8,9 +8,11 @@ CartTab::CartTab(Cart* cart, Shop* shop, QWidget* parent)
 }
 void CartTab::setupUi() {
     layout = new QVBoxLayout(this);
+
     scrollArea = new QScrollArea(this);
     scrollContent = new QWidget(scrollArea);
     scrollLayout = new QVBoxLayout(scrollContent);
+    scrollLayout->setAlignment(Qt::AlignTop);
 
     scrollContent->setLayout(scrollLayout);
     scrollArea->setWidget(scrollContent);
@@ -25,6 +27,30 @@ void CartTab::setupUi() {
     connect(cart, &Cart::cartUpdated, this, &CartTab::refreshUi);
 }
 
+QWidget* CartTab::createCartTaskWidget(Task* task, int index) {
+    QWidget* taskWidget = new QWidget(scrollContent);
+    QHBoxLayout* layout = new QHBoxLayout(taskWidget);
+    layout->setContentsMargins(5, 5, 5, 5);
+
+    QString text = QString("%1 - %2 points").arg(task->getName()).arg(task->getPrice());
+    QLabel* label = new QLabel(text, taskWidget);
+
+    QPushButton* removeBtn = new QPushButton("Remove", taskWidget);
+    connect(removeBtn, &QPushButton::clicked, this, [this, task]() {
+        int idx = cart->getPurchased().indexOf(task);
+        if (idx != -1) {
+            cart->remove(idx);
+            shop->returnFromCart(task);
+        }
+        refreshUi();
+    });
+    layout->addWidget(label);
+    layout->addStretch();
+    layout->addWidget(removeBtn);
+
+    return taskWidget;
+}
+
 void CartTab::refreshUi() {
     QLayoutItem* child;
     while ((child = scrollLayout->takeAt(0)) != nullptr) {
@@ -32,10 +58,10 @@ void CartTab::refreshUi() {
         delete child;
     }
 
-    for (Task* task : cart->getPurchased()) {
-        QString text = QString("%1 - %2 points").arg(task->getName()).arg(task->getPrice());
-        QLabel* label = new QLabel(text, scrollContent);
-        scrollLayout->addWidget(label);
+    const QVector<Task*>& tasks = cart->getPurchased();
+    for (int i = 0; i < tasks.size(); ++i) {
+        QWidget* taskWidget = createCartTaskWidget(tasks[i], i);
+        scrollLayout->addWidget(taskWidget);
     }
     scrollLayout->addStretch();
 }
