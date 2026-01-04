@@ -3,9 +3,14 @@
 
 #include <QWidget>
 #include <QVBoxLayout>
+#include <QHBoxLayout>
 #include <QScrollArea>
 #include <QPushButton>
-#include <QVector>
+#include <QLabel>
+#include <QLineEdit>
+#include <QSpinBox>
+#include <QCheckBox>
+
 #include "task.h"
 #include "shop.h"
 #include "cart.h"
@@ -27,6 +32,7 @@ private:
     Cart* cart;
     ISortStrategy* sortStrategy = nullptr;
 
+    QWidget* createTaskWidget(Task* task, int index);
     void setupUi();
     void refreshUi();
 
