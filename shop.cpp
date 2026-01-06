@@ -11,11 +11,6 @@ Task* Shop::transferToCart(int index) {
     return task;
 }
 
-void Shop::returnFromCart(Task* task) {
-    tasks.append(task);
-    emit shopUpdated();
-}
-
 void Shop::editTask(int index, Task* toEdit) {
     tasks[index] = toEdit;
 }

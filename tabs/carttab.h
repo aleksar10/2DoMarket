@@ -37,7 +37,6 @@ public:
     bool loadFromJson(QString& path);
 
     void themeChanged() override;
-
 };
 
 #endif // CARTTAB_H

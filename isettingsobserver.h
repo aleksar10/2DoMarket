@@ -3,7 +3,6 @@
 
 class ISettingsObserver {
 public:
-    ISettingsObserver();
     virtual void themeChanged() = 0;
 };
 

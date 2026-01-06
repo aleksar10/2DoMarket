@@ -6,7 +6,6 @@
 
 class ISortStrategy {
 public:
-    ISortStrategy();
     virtual void sort(QVector<Task*>& tasks) =0;
 };
 
