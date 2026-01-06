@@ -1,7 +1,5 @@
 #include "history.h"
 
-History::History() {}
-
 void History::addRecord(QString* taskName, long purchaseId) {
 
 }

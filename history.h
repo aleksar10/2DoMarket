@@ -12,10 +12,9 @@ struct HistoryRecord {
 };
 
 class History {
-public:
-    History();
+private:
     QVector<HistoryRecord*> records;
-
+public:
     void addRecord(QString* taskName, long purchaseId);
     bool saveToDatabase(QString* path);
     bool loadFromDatabase(QString* path);

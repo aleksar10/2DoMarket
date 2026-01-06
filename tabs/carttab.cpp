@@ -40,7 +40,7 @@ QWidget* CartTab::createCartTaskWidget(Task* task, int index) {
         int idx = cart->getPurchased().indexOf(task);
         if (idx != -1) {
             cart->remove(idx);
-            shop->returnFromCart(task);
+            shop->addTask(task);
         }
         refreshUi();
     });

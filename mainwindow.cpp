@@ -2,12 +2,12 @@
 #include <QHBoxLayout>
 
 MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
-    shop = new Shop();
-    cart = new Cart();
+    Shop* newShop = new Shop();
+    Cart* newCart = new Cart();
 
     homeTab = new HomeTab(this);
-    shopTab = new ShopTab(shop, cart, this);
-    cartTab = new CartTab(cart, shop, this);
+    shopTab = new ShopTab(newShop, newCart, this);
+    cartTab = new CartTab(newCart, newShop, this);
     //settingsTab = new SettingsTab(this);
     //historyTab = new HistoryTab(this);
 

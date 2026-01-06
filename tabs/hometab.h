@@ -12,11 +12,9 @@ class HomeTab : public QWidget, public ISettingsObserver {
 private:
     QVBoxLayout* layout;
     QLabel* welcomeLabel;
-    QLabel* motivationalQuoteLabel;
 
     void setupUi();
     void refreshUi();
-
 public:
     HomeTab(QWidget* parent = nullptr);
     void themeChanged() override;

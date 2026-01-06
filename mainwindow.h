@@ -39,9 +39,6 @@ public:
     SettingsTab* settingsTab;
     HistoryTab* historyTab;
 
-    Shop* shop;
-    Cart* cart;
-
     void setupUi();
     void setupMenuButton();
     void setupTabs();

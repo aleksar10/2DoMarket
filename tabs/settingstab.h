@@ -16,7 +16,7 @@ private:
     QComboBox* themeSelector;
     QPushButton* saveButton;
 
-    Settings settings;
+    Settings* settings;
 
     void setupUi();
     void refreshUi();
