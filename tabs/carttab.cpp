@@ -2,8 +2,8 @@
 #include <QMessageBox>
 #include "carttab.h"
 
-CartTab::CartTab(Cart* cart, Shop* shop, QWidget* parent)
-    : QWidget(parent), cart(cart), shop(shop) {
+CartTab::CartTab(Cart* cart, Shop* shop, History* history, QWidget* parent)
+    : QWidget(parent), cart(cart), shop(shop), history(history) {
     setupUi();
 }
 void CartTab::setupUi() {
@@ -72,13 +72,11 @@ void CartTab::checkout() {
         return;
     }
 
-    int total = 0;
-    for (Task* task : cart->getPurchased()) {
-        total += task->getPrice();
-        task->setCompleted(true);
-    }
-    QMessageBox::information(this, "Checkout", QString("You have completed %1 tasks and spent %2 time!")
-                                                   .arg(cart->getPurchased().size()).arg(total));
+    QMessageBox::information(this,
+                             ":)",
+                             "Your purchase was successful!");
+
+    history->addPurchase(cart->getPurchased());
     cart->clear();
     refreshUi();
 }

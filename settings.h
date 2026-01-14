@@ -2,14 +2,14 @@
 #define SETTINGS_H
 
 #include <QString>
-#include <vector>
+#include <QVector>
 #include "ISettingsObserver.h"
 using namespace std;
 
 class Settings {
 
 private:
-    vector<ISettingsObserver*> observers;
+    QVector<ISettingsObserver*> observers;
     QString theme;
 
 public:

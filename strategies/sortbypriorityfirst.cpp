@@ -1,7 +1,7 @@
 #include "SortByPriorityFirst.h"
 
 bool SortByPriorityFirst::compare(Task* a, Task* b) {
-    return a->isPriority() > b->isPriority();
+    return a->isPriority() && !b->isPriority();
 }
 
 void SortByPriorityFirst::sort(QVector<Task*>& tasks) {

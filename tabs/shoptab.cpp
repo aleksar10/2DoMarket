@@ -2,20 +2,35 @@
 #include "iterators/pricerangeiterator.h"
 #include "iterators/priorityiterator.h"
 #include "iterators/substringiterator.h"
+#include "strategies/sortbynameasc.h"
+#include "strategies/sortbynamedesc.h"
+#include "strategies/sortbynopriorityfirst.h"
+#include "strategies/sortbypriceasc.h"
+#include "strategies/sortbypricedesc.h"
+#include "strategies/sortbypriorityfirst.h"
 #include <QLabel>
 #include <QIntValidator>
+#include <QMenu>
 
 ShopTab::ShopTab(Shop* shop, Cart* cart, QWidget* parent) : QWidget(parent), shop(shop), cart(cart) {
     setupUi();
 }
 
 void ShopTab::addTask() {
-    //only for testing purposes
-    QString name = "new", desc = "desc";
-    Task* task = new Task(name, desc, 10);
+    //temporary, to distinguish tasks
+    static int counter = 1;
+
+    QString name = QString("Task %1").arg(counter);
+    QString desc = QString("Description %1").arg(counter);
+    double price = 5.0 * counter;
+
+    Task* task = new Task(name, desc, price);
     shop->addTask(task);
+
+    counter++;
     refreshUi();
 }
+
 
 void ShopTab::addToCart(int index) {
     Task* task = shop->transferToCart(index);
@@ -25,17 +40,9 @@ void ShopTab::addToCart(int index) {
     }
 }
 
-void ShopTab::editTask(Task* task) {
-
-}
-
-void ShopTab::removeTask(Task* task) {
-
-}
-
 void ShopTab::sortTasks() {
-    //if (sortStrategy)
-        //sortStrategy->sort(shop->getTasks());
+    if (sortStrategy)
+        sortStrategy->sort(shop->getTasks());
     refreshUi();
 }
 
@@ -144,11 +151,31 @@ QWidget* ShopTab::createTaskWidget(Task* task, int index) {
 void ShopTab::setupUi() {
     mainLayout = new QVBoxLayout(this);
 
-    addTaskButton = new QPushButton("➕ Add task to shop", this);
-    mainLayout->addWidget(addTaskButton);
+    topLayout = new QHBoxLayout();
 
-    connect(addTaskButton, &QPushButton::clicked,
-            this, &ShopTab::addTask);
+    addTaskButton = new QPushButton("➕ Add task to shop", this);
+    topLayout->addWidget(addTaskButton, 0, Qt::AlignLeft);
+
+    sortButton = new QPushButton("Sort", this);
+    QMenu* sortMenu = new QMenu(this);
+    sortMenu->addAction("Name Ascending", [this]() { setSortStrategy(new SortByNameAsc()); sortTasks(); });
+    sortMenu->addAction("Name Descending", [this]() { setSortStrategy(new SortByNameDesc()); sortTasks(); });
+    sortMenu->addAction("Price Ascending", [this]() { setSortStrategy(new SortByPriceAsc()); sortTasks(); });
+    sortMenu->addAction("Price Descending", [this]() { setSortStrategy(new SortByPriceDesc()); sortTasks(); });
+    sortMenu->addAction("Priority First", [this]() { setSortStrategy(new SortByPriorityFirst()); sortTasks(); });
+    sortMenu->addAction("No Priority First", [this]() { setSortStrategy(new SortByNoPriorityFirst()); sortTasks(); });
+    sortButton->setMenu(sortMenu);
+    topLayout->addWidget(sortButton, 0, Qt::AlignRight);
+
+    filterCombo = new QComboBox(this);
+    filterCombo->addItem("All Tasks");
+    filterCombo->addItem("Price 0-50");
+    filterCombo->addItem("Price 50-100");
+    filterCombo->addItem("Priority Tasks");
+    filterCombo->addItem("Name contains 'test'");
+    topLayout->addWidget(filterCombo, 0, Qt::AlignRight);
+
+    mainLayout->addLayout(topLayout);
 
     scrollArea = new QScrollArea(this);
     scrollArea->setWidgetResizable(true);
@@ -160,7 +187,43 @@ void ShopTab::setupUi() {
     scrollArea->setWidget(scrollContent);
     mainLayout->addWidget(scrollArea);
 
+    connect(addTaskButton, &QPushButton::clicked, this, &ShopTab::addTask);
     connect(shop, &Shop::shopUpdated, this, &ShopTab::refreshUi);
+
+
+    connect(filterCombo, &QComboBox::currentTextChanged, this, [this](const QString& text){
+        ITaskIterator* iterator = nullptr;
+
+        if (text == "All Tasks") {
+            refreshUi();
+            return;
+        } else if (text == "Price 0-50") {
+            iterator = createPriceRangeIterator(0, 50);
+        } else if (text == "Price 50-100") {
+            iterator = createPriceRangeIterator(50, 100);
+        } else if (text == "Priority Tasks") {
+            iterator = createPriorityIterator();
+        } else if (text.startsWith("Name contains")) {
+            QString substring = text.mid(13, text.length()-14); // wyciąga 'test' z "Name contains 'test'"
+            iterator = createSubstringIterator(substring);
+        }
+
+        if (iterator) {
+            QLayoutItem* item;
+            while ((item = scrollLayout->takeAt(0)) != nullptr) {
+                delete item->widget();
+                delete item;
+            }
+
+            int index = 0;
+            while (iterator->hasNext()) {
+                Task* task = iterator->next();
+                scrollLayout->addWidget(createTaskWidget(task, index++));
+            }
+            scrollLayout->addStretch();
+            delete iterator;
+        }
+    });
 }
 
 void ShopTab::refreshUi() {

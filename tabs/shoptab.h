@@ -10,6 +10,7 @@
 #include <QLineEdit>
 #include <QSpinBox>
 #include <QCheckBox>
+#include <QComboBox>
 
 #include "task.h"
 #include "shop.h"
@@ -22,11 +23,14 @@ class ShopTab : public QWidget, public ISettingsObserver {
     Q_OBJECT
 private:
     QVBoxLayout* mainLayout;
+    QHBoxLayout* topLayout;
     QScrollArea* scrollArea;
     QWidget* scrollContent;
     QVBoxLayout* scrollLayout;
 
     QPushButton* addTaskButton;
+    QPushButton* sortButton;
+    QComboBox* filterCombo;
 
     Shop* shop;
     Cart* cart;
@@ -45,8 +49,6 @@ public:
 public slots:
     void addTask();
     void addToCart(int idx);
-    void editTask(Task* task);
-    void removeTask(Task* task);
     void sortTasks();
     void setSortStrategy(ISortStrategy* strategy);
 

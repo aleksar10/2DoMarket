@@ -4,20 +4,34 @@
 #include <QString>
 #include <QDateTime>
 #include <QVector>
+#include "task.h"
 
 struct HistoryRecord {
-    QString taskName;
-    long purchaseId;
     QDateTime date;
+    QVector<Task*> tasks;
+
+    double totalPrice() {
+        double sum = 0.0;
+        for (Task* task : tasks)
+            sum += task->getPrice();
+
+        return sum;
+    }
 };
 
-class History {
+class History : public QObject {
+    Q_OBJECT
 private:
     QVector<HistoryRecord*> records;
+
 public:
-    void addRecord(QString* taskName, long purchaseId);
+    void addPurchase(QVector<Task*> tasks);
+    QVector<HistoryRecord*> getRecords();
     bool saveToDatabase(QString* path);
     bool loadFromDatabase(QString* path);
+
+signals:
+    void historyUpdated();
 };
 
 #endif // HISTORY_H
