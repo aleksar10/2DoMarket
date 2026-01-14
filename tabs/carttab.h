@@ -7,6 +7,7 @@
 #include <QPushButton>
 #include "../cart.h"
 #include "shop.h"
+#include "history.h"
 #include "isettingsobserver.h"
 
 class CartTab : public QWidget, public ISettingsObserver {
@@ -21,6 +22,7 @@ private:
 
     Cart* cart;
     Shop* shop;
+    History* history;
 
     QWidget* createCartTaskWidget(Task* task, int index);
     void setupUi();
@@ -30,7 +32,7 @@ private slots:
     void checkout();
 
 public:
-    CartTab(Cart* cart, Shop* shop, QWidget* parent = nullptr);
+    CartTab(Cart* cart, Shop* shop, History* history, QWidget* parent = nullptr);
     void addTask(Task* task);
 
     bool saveToJson(QString& path);

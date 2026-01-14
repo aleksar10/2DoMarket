@@ -4,12 +4,13 @@
 MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
     Shop* newShop = new Shop();
     Cart* newCart = new Cart();
+    History* newHistory = new History();
 
     homeTab = new HomeTab(this);
     shopTab = new ShopTab(newShop, newCart, this);
-    cartTab = new CartTab(newCart, newShop, this);
+    cartTab = new CartTab(newCart, newShop, newHistory, this);
     //settingsTab = new SettingsTab(this);
-    //historyTab = new HistoryTab(this);
+    historyTab = new HistoryTab(newHistory, this);
 
     setupUi();
 }
@@ -39,7 +40,7 @@ void MainWindow::setupTabs() {
     stackedWidget->addWidget(shopTab);
     stackedWidget->addWidget(cartTab);
     //stackedWidget->addWidget(settingsTab);
-    //stackedWidget->addWidget(historyTab);
+    stackedWidget->addWidget(historyTab);
 }
 
 void MainWindow::setupMenuButton() {
@@ -79,5 +80,5 @@ void MainWindow::showSettingsTab() {
    // stackedWidget->setCurrentWidget(settingsTab);
 }
 void MainWindow::showHistoryTab() {
-   // stackedWidget->setCurrentWidget(historyTab);
+   stackedWidget->setCurrentWidget(historyTab);
 }

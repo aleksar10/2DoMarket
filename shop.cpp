@@ -19,6 +19,6 @@ void Shop::removeTask(int index) {
     tasks.removeAt(index);
 }
 
-QVector<Task*> Shop::getTasks() {
+QVector<Task*>& Shop::getTasks() {
     return tasks;
 }

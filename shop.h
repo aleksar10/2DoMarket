@@ -16,7 +16,7 @@ public:
     void removeTask(int index);
 
     Task* transferToCart(int idx);
-    QVector<Task*> getTasks();
+    QVector<Task*>& getTasks();
 
 signals:
     void shopUpdated();
