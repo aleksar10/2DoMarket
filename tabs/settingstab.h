@@ -13,10 +13,12 @@ class SettingsTab : public QWidget, public ISettingsObserver {
 
 private:
     QVBoxLayout* layout;
-    QComboBox* themeSelector;
+    QButtonGroup* themeGroup;
     QPushButton* saveButton;
 
     Settings* settings;
+
+    QString currentTheme;
 
     void setupUi();
     void refreshUi();
@@ -25,7 +27,8 @@ private:
     bool loadFromJson(QString& path);
 
 public:
-    void themeChanged() override;
+    SettingsTab(Settings* settings, QWidget* parent = nullptr);
+    void themeChanged(QString& theme) override;
 };
 
 #endif // SETTINGSTAB_H

@@ -13,8 +13,9 @@
 #include "tabs/carttab.h"
 #include "tabs/settingstab.h"
 #include "tabs/historytab.h"
+#include "isettingsobserver.h"
 
-class MainWindow : public QMainWindow {
+class MainWindow : public QMainWindow, public ISettingsObserver {
     Q_OBJECT
 
 private slots:
@@ -42,5 +43,6 @@ public:
     void setupUi();
     void setupMenuButton();
     void setupTabs();
+    void themeChanged(QString& theme) override;
 };
 #endif // MAINWINDOW_H

@@ -17,9 +17,10 @@ public:
 
     void addObserver(ISettingsObserver* observer);
     void removeObserver(ISettingsObserver* observer);
-    void notifyObservers();
+    void notifyObservers(QString& theme);
 
-    void setTheme(QString& newTheme);
+    void setTheme(const QString& newTheme);
+    QString getTheme();
 };
 
 #endif // SETTINGS_H

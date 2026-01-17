@@ -1,16 +1,19 @@
 #include "historytab.h"
+#include "thememanager.h"
 
 #include <QLabel>
 #include <QPushButton>
 
 HistoryTab::HistoryTab(History* history, QWidget* parent)
     : QWidget(parent), history(history) {
+    currentTheme = "dark";
     setupUi();
-
+    refreshUi();
     connect(history, &History::historyUpdated, this, &HistoryTab::refreshUi);
 }
 
 void HistoryTab::setupUi() {
+    setAutoFillBackground(true);
     mainLayout = new QVBoxLayout(this);
 
     scrollArea = new QScrollArea(this);
@@ -31,11 +34,11 @@ void HistoryTab::refreshUi() {
         delete child;
     }
 
-    for (auto* record : history->getRecords()) {
+    for (auto* record : history->getRecords())
         scrollLayout->addWidget(createHistoryWidget(record));
-    }
 
     scrollLayout->addStretch();
+    ThemeManager::instance().applyTheme(this, "Root", currentTheme);
 }
 
 QWidget* HistoryTab::createHistoryWidget(HistoryRecord* record) {
@@ -60,7 +63,10 @@ QWidget* HistoryTab::createHistoryWidget(HistoryRecord* record) {
             new QLabel("- " + task->getName() +
                        " (" + QString::number(task->getPrice(), 'f', 2) + ")");
         detailsLayout->addWidget(taskLabel);
+        ThemeManager::instance().applyTheme(taskLabel, "Label", currentTheme);
     }
+
+    detailsWidget->setLayout(detailsLayout);
 
     connect(detailsBtn, &QPushButton::clicked, [detailsWidget]() {
         detailsWidget->setVisible(!detailsWidget->isVisible());
@@ -71,10 +77,17 @@ QWidget* HistoryTab::createHistoryWidget(HistoryRecord* record) {
     layout->addWidget(detailsBtn);
     layout->addWidget(detailsWidget);
 
+    ThemeManager& tm = ThemeManager::instance();
+    tm.applyTheme(frame, "Root", currentTheme);
+    tm.applyTheme(dateLabel, "Label", currentTheme);
+    tm.applyTheme(priceLabel, "Label", currentTheme);
+    tm.applyTheme(detailsBtn, "Button", currentTheme);
+
     return frame;
 }
 
-void HistoryTab::themeChanged() {
+void HistoryTab::themeChanged(QString& theme) {
+    currentTheme = theme;
     refreshUi();
 }
 

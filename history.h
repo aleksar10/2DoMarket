@@ -27,8 +27,8 @@ private:
 public:
     void addPurchase(QVector<Task*> tasks);
     QVector<HistoryRecord*> getRecords();
-    bool saveToDatabase(QString* path);
-    bool loadFromDatabase(QString* path);
+    //bool saveToDatabase(QString* path);
+    //bool loadFromDatabase(QString* path);
 
 signals:
     void historyUpdated();

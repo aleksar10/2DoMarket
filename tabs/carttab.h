@@ -20,6 +20,8 @@ private:
     QVBoxLayout* scrollLayout;
     QPushButton* checkoutButton;
 
+    QString currentTheme;
+
     Cart* cart;
     Shop* shop;
     History* history;
@@ -38,7 +40,7 @@ public:
     bool saveToJson(QString& path);
     bool loadFromJson(QString& path);
 
-    void themeChanged() override;
+    void themeChanged(QString& theme) override;
 };
 
 #endif // CARTTAB_H

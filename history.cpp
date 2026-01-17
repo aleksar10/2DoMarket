@@ -15,10 +15,3 @@ void History::addPurchase(QVector<Task*> tasks) {
 QVector<HistoryRecord*> History::getRecords() {
     return records;
 }
-
-bool History::saveToDatabase(QString* path){
-    return true;
-}
-bool History::loadFromDatabase(QString* path){
-    return false;
-}
