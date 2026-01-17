@@ -35,6 +35,7 @@ private:
     Shop* shop;
     Cart* cart;
     ISortStrategy* sortStrategy = nullptr;
+    QString currentTheme;
 
     QWidget* createTaskWidget(Task* task, int index);
     void setupUi();
@@ -44,7 +45,7 @@ public:
     ShopTab(Shop* shop, Cart* cart, QWidget* parent = nullptr);
     bool saveToJson(QString& path);
     bool loadFromJson(QString& path);
-    void themeChanged() override;
+    void themeChanged(QString& theme) override;
 
 public slots:
     void addTask();

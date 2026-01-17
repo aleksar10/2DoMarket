@@ -18,6 +18,7 @@ private:
     QVBoxLayout* scrollLayout;
 
     History* history;
+    QString currentTheme;
 
     void setupUi();
     void refreshUi();
@@ -27,6 +28,6 @@ private:
 
 public:
     HistoryTab(History* history, QWidget* parent = nullptr);
-    void themeChanged() override;
+    void themeChanged(QString& theme) override;
 };
 #endif // HISTORYTAB_H

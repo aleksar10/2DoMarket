@@ -1,12 +1,16 @@
 #include <QLabel>
 #include <QMessageBox>
 #include "carttab.h"
+#include "thememanager.h"
 
 CartTab::CartTab(Cart* cart, Shop* shop, History* history, QWidget* parent)
     : QWidget(parent), cart(cart), shop(shop), history(history) {
+    currentTheme = "dark";
     setupUi();
+    refreshUi();
 }
 void CartTab::setupUi() {
+    setAutoFillBackground(true);
     layout = new QVBoxLayout(this);
 
     scrollArea = new QScrollArea(this);
@@ -48,6 +52,11 @@ QWidget* CartTab::createCartTaskWidget(Task* task, int index) {
     layout->addStretch();
     layout->addWidget(removeBtn);
 
+    ThemeManager& tm = ThemeManager::instance();
+    tm.applyTheme(taskWidget, "Root", currentTheme);
+    tm.applyTheme(label, "Label", currentTheme);
+    tm.applyTheme(removeBtn, "Button", currentTheme);
+
     return taskWidget;
 }
 
@@ -64,6 +73,10 @@ void CartTab::refreshUi() {
         scrollLayout->addWidget(taskWidget);
     }
     scrollLayout->addStretch();
+
+    ThemeManager& tm = ThemeManager::instance();
+    tm.applyTheme(this, "Root", currentTheme);
+    tm.applyTheme(checkoutButton, "Button", currentTheme);
 }
 
 void CartTab::checkout() {
@@ -81,8 +94,9 @@ void CartTab::checkout() {
     refreshUi();
 }
 
-void CartTab::themeChanged() {
-
+void CartTab::themeChanged(QString& theme) {
+    currentTheme = theme;
+    refreshUi();
 }
 
 bool CartTab::saveToJson(QString& path) {

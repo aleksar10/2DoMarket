@@ -1,22 +1,33 @@
 #include "mainwindow.h"
+#include "thememanager.h"
 #include <QHBoxLayout>
 
 MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
     Shop* newShop = new Shop();
     Cart* newCart = new Cart();
     History* newHistory = new History();
+    Settings* settings = new Settings();
 
     homeTab = new HomeTab(this);
     shopTab = new ShopTab(newShop, newCart, this);
     cartTab = new CartTab(newCart, newShop, newHistory, this);
-    //settingsTab = new SettingsTab(this);
     historyTab = new HistoryTab(newHistory, this);
+    settingsTab = new SettingsTab(settings, this);
+
+    settings->addObserver(homeTab);
+    settings->addObserver(shopTab);
+    settings->addObserver(cartTab);
+    settings->addObserver(historyTab);
+    settings->addObserver(settingsTab);
+    settings->addObserver(this);
 
     setupUi();
 }
 
 void MainWindow::setupUi() {
     central = new QWidget(this);
+    central->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    central->setAutoFillBackground(true);
     mainLayout = new QVBoxLayout(central);
 
     QHBoxLayout* menuLayout = new QHBoxLayout();
@@ -35,11 +46,17 @@ void MainWindow::setupUi() {
     stackedWidget->setCurrentWidget(homeTab);
 }
 
+void MainWindow::themeChanged(QString& theme) {
+    ThemeManager::instance().applyTheme(central, "Root", theme);
+    ThemeManager::instance().applyTheme(menuButton, "Button", theme);
+}
+
 void MainWindow::setupTabs() {
     stackedWidget->addWidget(homeTab);
+    homeTab->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
     stackedWidget->addWidget(shopTab);
     stackedWidget->addWidget(cartTab);
-    //stackedWidget->addWidget(settingsTab);
+    stackedWidget->addWidget(settingsTab);
     stackedWidget->addWidget(historyTab);
 }
 
@@ -77,7 +94,7 @@ void MainWindow::showCartTab() {
     stackedWidget->setCurrentWidget(cartTab);
 }
 void MainWindow::showSettingsTab() {
-   // stackedWidget->setCurrentWidget(settingsTab);
+    stackedWidget->setCurrentWidget(settingsTab);
 }
 void MainWindow::showHistoryTab() {
    stackedWidget->setCurrentWidget(historyTab);
