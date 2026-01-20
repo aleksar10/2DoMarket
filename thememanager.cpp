@@ -1,7 +1,6 @@
 #include "ThemeManager.h"
 
 ThemeManager::ThemeManager() {
-    // --- DARK THEME ---
     darkStyles["Root"] =
         "QWidget { "
         "background-color: #2B2B2B; "
@@ -97,7 +96,7 @@ ThemeManager::ThemeManager() {
 
 
 
-    // --- LIGHT THEME ---
+    // -------------------------------
     lightStyles["Root"] =
         "QWidget { "
         "background-color: #FDFDFD; "
