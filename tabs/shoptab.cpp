@@ -12,24 +12,22 @@
 #include <QLabel>
 #include <QIntValidator>
 #include <QMenu>
+#include <QInputDialog>
 
-ShopTab::ShopTab(Shop* shop, Cart* cart, QWidget* parent) : QWidget(parent), shop(shop), cart(cart) {
+ShopTab::ShopTab(Shop* shop, Cart* cart, QWidget* parent)
+    : QWidget(parent), shop(shop), cart(cart) {
     currentTheme = "dark";
     setupUi();
     refreshUi();
 }
 
 void ShopTab::addTask() {
-    //temporary, to distinguish tasks
     static int counter = 1;
-
     QString name = QString("Task %1").arg(counter);
     QString desc = QString("Description %1").arg(counter);
     double price = 5.0 * counter;
-
     Task* task = new Task(name, desc, price);
     shop->addTask(task);
-
     counter++;
     refreshUi();
 }
@@ -64,16 +62,8 @@ ITaskIterator* ShopTab::createSubstringIterator(QString& substring) {
     return new SubstringIterator(shop->getTasks(), substring);
 }
 
-
-bool ShopTab::loadFromJson(QString& path) {
-    return true;
-}
-
-bool ShopTab::saveToJson(QString& path) {
-    return true;
-}
-
-
+bool ShopTab::loadFromJson(QString& path) { return true; }
+bool ShopTab::saveToJson(QString& path) { return true; }
 
 void ShopTab::themeChanged(QString& theme) {
     currentTheme = theme;
@@ -85,7 +75,6 @@ void ShopTab::setupUi() {
     mainLayout = new QVBoxLayout(this);
 
     topLayout = new QHBoxLayout();
-
     addTaskButton = new QPushButton("➕ Add task to shop", this);
     topLayout->addWidget(addTaskButton, 0, Qt::AlignLeft);
 
@@ -102,61 +91,68 @@ void ShopTab::setupUi() {
 
     filterCombo = new QComboBox(this);
     filterCombo->addItem("All Tasks");
-    filterCombo->addItem("Price 0-50");
-    filterCombo->addItem("Price 50-100");
+    filterCombo->addItem("Price Range...");
     filterCombo->addItem("Priority Tasks");
-    filterCombo->addItem("Name contains 'test'");
+    filterCombo->addItem("Name contains...");
     topLayout->addWidget(filterCombo, 0, Qt::AlignRight);
 
     mainLayout->addLayout(topLayout);
 
     scrollArea = new QScrollArea(this);
     scrollArea->setWidgetResizable(true);
-
     scrollContent = new QWidget(this);
     scrollLayout = new QVBoxLayout(scrollContent);
     scrollLayout->setAlignment(Qt::AlignTop);
-
     scrollArea->setWidget(scrollContent);
     mainLayout->addWidget(scrollArea);
 
     connect(addTaskButton, &QPushButton::clicked, this, &ShopTab::addTask);
     connect(shop, &Shop::shopUpdated, this, &ShopTab::refreshUi);
 
-    connect(filterCombo, &QComboBox::currentTextChanged, this, [this](const QString& text){
-        ITaskIterator* iterator = nullptr;
-
-        if (text == "All Tasks") {
-            refreshUi();
-            return;
-        } else if (text == "Price 0-50") {
-            iterator = createPriceRangeIterator(0, 50);
-        } else if (text == "Price 50-100") {
-            iterator = createPriceRangeIterator(50, 100);
-        } else if (text == "Priority Tasks") {
-            iterator = createPriorityIterator();
-        } else if (text.startsWith("Name contains")) {
-            QString substring = text.mid(13, text.length()-14);
-            iterator = createSubstringIterator(substring);
-        }
-
-        if (iterator) {
-            QLayoutItem* item;
-            while ((item = scrollLayout->takeAt(0)) != nullptr) {
-                delete item->widget();
-                delete item;
-            }
-
-            int index = 0;
-            while (iterator->hasNext()) {
-                Task* task = iterator->next();
-                scrollLayout->addWidget(createTaskWidget(task, index++));
-            }
-            scrollLayout->addStretch();
-            delete iterator;
-        }
+    connect(filterCombo, QOverload<int>::of(&QComboBox::activated), this, [this](int index) {
+        QString text = filterCombo->itemText(index);
+        applyFilter(text);
     });
 }
+
+void ShopTab::applyFilter(QString& text) {
+    ITaskIterator* iterator = nullptr;
+
+    if (text == "All Tasks") {
+        refreshUi();
+        return;
+    } else if (text == "Price Range...") {
+        bool ok1, ok2;
+        double min = QInputDialog::getDouble(this, "Price Range", "Min Price:", 0, 0, 1e6, 2, &ok1);
+        double max = QInputDialog::getDouble(this, "Price Range", "Max Price:", 100, 0, 1e6, 2, &ok2);
+        if (!ok1 || !ok2) return;
+        iterator = createPriceRangeIterator(min, max);
+    } else if (text == "Priority Tasks") {
+        iterator = createPriorityIterator();
+    } else if (text == "Name contains...") {
+        bool ok;
+        QString substring = QInputDialog::getText(this, "Filter by Name", "Contains substring:", QLineEdit::Normal, "", &ok);
+        if (!ok || substring.isEmpty()) return;
+        iterator = createSubstringIterator(substring);
+    }
+
+    if (iterator) {
+        QLayoutItem* item;
+        while ((item = scrollLayout->takeAt(0)) != nullptr) {
+            delete item->widget();
+            delete item;
+        }
+
+        int index = 0;
+        while (iterator->hasNext()) {
+            Task* task = iterator->next();
+            scrollLayout->addWidget(createTaskWidget(task, index++));
+        }
+        scrollLayout->addStretch();
+        delete iterator;
+    }
+}
+
 
 QWidget* ShopTab::createTaskWidget(Task* task, int index) {
     QWidget* taskWidget = new QWidget(this);
@@ -179,11 +175,10 @@ QWidget* ShopTab::createTaskWidget(Task* task, int index) {
 
     QPushButton* editBtn = new QPushButton("Edit", taskWidget);
     QPushButton* addToCartBtn = new QPushButton("🛒", taskWidget);
-    QPushButton* deleteBtn   = new QPushButton("🗑", taskWidget);
+    QPushButton* deleteBtn = new QPushButton("🗑", taskWidget);
     deleteBtn->setVisible(false);
 
     ThemeManager& tm = ThemeManager::instance();
-
     tm.applyTheme(taskWidget,    "Root",          currentTheme);
     tm.applyTheme(nameLabel,     "Label",         currentTheme);
     tm.applyTheme(priceLabel,    "Label",         currentTheme);
@@ -195,39 +190,29 @@ QWidget* ShopTab::createTaskWidget(Task* task, int index) {
     tm.applyTheme(addToCartBtn,  "Button",        currentTheme);
     tm.applyTheme(deleteBtn,     "DangerButton",  currentTheme);
 
-    connect(editBtn, &QPushButton::clicked, this,
-            [=]() {
-                bool editing = nameEdit->isVisible();
+    connect(editBtn, &QPushButton::clicked, this, [=]() {
+        bool editing = nameEdit->isVisible();
+        nameEdit->setVisible(!editing);
+        priceEdit->setVisible(!editing);
+        priorityCheck->setVisible(!editing);
+        deleteBtn->setVisible(!editing);
+        nameLabel->setVisible(editing);
+        priceLabel->setVisible(editing);
+        priorityLabel->setVisible(editing);
+        editBtn->setText(editing ? "Edit" : "Save");
+        if (editing) {
+            QString txt = nameEdit->text();
+            task->setName(txt);
+            task->setPrice(priceEdit->text().toInt());
+            task->setPriority(priorityCheck->isChecked());
+            nameLabel->setText(task->getName());
+            priceLabel->setText(QString::number(task->getPrice()));
+            priorityLabel->setText(task->isPriority() ? "!" : "");
+        }
+    });
 
-                nameEdit->setVisible(!editing);
-                priceEdit->setVisible(!editing);
-                priorityCheck->setVisible(!editing);
-                deleteBtn->setVisible(!editing);
-
-                nameLabel->setVisible(editing);
-                priceLabel->setVisible(editing);
-                priorityLabel->setVisible(editing);
-
-                editBtn->setText(editing ? "Edit" : "Save");
-
-                if (editing) {
-                    QString newName = nameEdit->text();
-                    task->setName(newName);
-                    task->setPrice(priceEdit->text().toInt());
-                    task->setPriority(priorityCheck->isChecked());
-
-                    nameLabel->setText(task->getName());
-                    priceLabel->setText(QString::number(task->getPrice()));
-                    priorityLabel->setText(task->isPriority() ? "!" : "");
-                }
-            }
-            );
-
-    connect(addToCartBtn, &QPushButton::clicked, this,
-            [this, index]() { addToCart(index); });
-
-    connect(deleteBtn, &QPushButton::clicked, this,
-            [this, index]() { shop->removeTask(index); refreshUi(); });
+    connect(addToCartBtn, &QPushButton::clicked, this, [this, index]() { addToCart(index); });
+    connect(deleteBtn, &QPushButton::clicked, this, [this, index]() { shop->removeTask(index); refreshUi(); });
 
     layout->addWidget(priorityLabel);
     layout->addWidget(priorityCheck);
@@ -252,10 +237,8 @@ void ShopTab::refreshUi() {
     }
 
     const QVector<Task*>& tasks = shop->getTasks();
-
     for (int i = 0; i < tasks.size(); ++i)
         scrollLayout->addWidget(createTaskWidget(tasks[i], i));
-
     scrollLayout->addStretch();
 
     ThemeManager& tm = ThemeManager::instance();

@@ -40,6 +40,7 @@ private:
     QWidget* createTaskWidget(Task* task, int index);
     void setupUi();
     void refreshUi();
+    void applyFilter(QString& type);
 
 public:
     ShopTab(Shop* shop, Cart* cart, QWidget* parent = nullptr);
