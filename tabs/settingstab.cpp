@@ -11,7 +11,6 @@
 
 SettingsTab::SettingsTab(Settings* settings, QWidget* parent)
     : QWidget(parent), settings(settings) {
-    //settings->addObserver(this);
     currentTheme = "dark";
     setupUi();
     refreshUi();
@@ -20,17 +19,35 @@ SettingsTab::SettingsTab(Settings* settings, QWidget* parent)
 void SettingsTab::setupUi() {
     setAutoFillBackground(true);
     layout = new QVBoxLayout(this);
+    layout->setContentsMargins(80, 80, 80, 80);
+    layout->setSpacing(40);
+    layout->setAlignment(Qt::AlignCenter);
 
     themeGroup = new QButtonGroup(this);
 
-    QRadioButton* lightBtn = new QRadioButton("light", this);
-    QRadioButton* darkBtn  = new QRadioButton("dark", this);
+    QRadioButton* lightBtn = new QRadioButton("Light theme", this);
+    QRadioButton* darkBtn  = new QRadioButton("Dark theme", this);
+
+    QFont font;
+    font.setPointSize(60);
+    font.setBold(true);
+    lightBtn->setFont(font);
+    darkBtn->setFont(font);
+
+    lightBtn->setMinimumHeight(70);
+    darkBtn->setMinimumHeight(70);
 
     themeGroup->addButton(lightBtn, 0);
     themeGroup->addButton(darkBtn, 1);
 
-    layout->addWidget(lightBtn);
-    layout->addWidget(darkBtn);
+    QVBoxLayout* buttonsLayout  = new QVBoxLayout;
+    buttonsLayout->setAlignment(Qt::AlignCenter);
+    buttonsLayout->setSpacing(30);
+
+    buttonsLayout->addWidget(lightBtn);
+    buttonsLayout->addWidget(darkBtn);
+
+    layout->addLayout(buttonsLayout);
 
     if (currentTheme == "dark")
         darkBtn->setChecked(true);
@@ -41,12 +58,9 @@ void SettingsTab::setupUi() {
         QString selected = (id == 0) ? "light" : "dark";
         if (settings)
             settings->setTheme(selected);
-    });
 
-    saveButton = new QPushButton("Save", this);
-    layout->addWidget(saveButton);
-
-    connect(saveButton, &QPushButton::clicked, [this]() {
+        currentTheme = selected;
+        refreshUi();
         QString path = "settings.json";
         saveToJson(path);
     });
@@ -55,11 +69,11 @@ void SettingsTab::setupUi() {
 void SettingsTab::refreshUi() {
     ThemeManager& tm = ThemeManager::instance();
     tm.applyTheme(this, "Root", currentTheme);
-    tm.applyTheme(saveButton, "Button", currentTheme);
 
     for (auto* btn : themeGroup->buttons())
-        tm.applyTheme(btn, "Label", currentTheme);
+        tm.applyTheme(btn, "SettingsButton", currentTheme);
 }
+
 
 void SettingsTab::themeChanged(QString& theme) {
     currentTheme = theme;
@@ -67,7 +81,8 @@ void SettingsTab::themeChanged(QString& theme) {
 }
 
 bool SettingsTab::saveToJson(QString& path) {
-    if (!settings) return false;
+    if (!settings)
+        return false;
 
     QJsonObject obj;
     obj["theme"] = settings->getTheme();
@@ -85,7 +100,7 @@ bool SettingsTab::saveToJson(QString& path) {
 bool SettingsTab::loadFromJson(QString& path) {
     QFile file(path);
     if (!file.open(QIODevice::ReadOnly)) {
-        qWarning() << "Nie można otworzyć pliku:" << path;
+        qWarning() << "Unable to open file: " << path;
         return false;
     }
 
@@ -93,12 +108,17 @@ bool SettingsTab::loadFromJson(QString& path) {
     file.close();
 
     QJsonDocument doc = QJsonDocument::fromJson(data);
-    if (!doc.isObject()) return false;
+    if (!doc.isObject())
+        return false;
 
     QJsonObject obj = doc.object();
     if (obj.contains("theme")) {
         QString loadedTheme = obj["theme"].toString();
-        if (settings) settings->setTheme(loadedTheme);
+        if (settings)
+            settings->setTheme(loadedTheme);
+
+        currentTheme = loadedTheme;
+        refreshUi();
     }
 
     return true;

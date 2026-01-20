@@ -90,7 +90,27 @@ ThemeManager::ThemeManager() {
         "padding: 6px; "
         "}";
 
-
+    darkStyles["SettingsButton"] =
+        "QPushButton, QRadioButton { "
+        "background-color: #3C3F41; "
+        "color: #E0E0E0; "
+        "border: 2px solid #888; "
+        "border-radius: 6px; "
+        "padding: 12px 24px; "
+        "min-width: 180px; "
+        "} "
+        "QRadioButton::indicator { "
+        "width: 30px; "
+        "height: 30px; "
+        "border: 2px solid #888; "
+        "border-radius: 6px; "
+        "background-color: #FFFFFF; "
+        "} "
+        "QRadioButton::indicator:checked { "
+        "background-color: #000000; "
+        "border: 2px solid #000000; "
+        "} "
+        "QPushButton:hover, QRadioButton:hover { background-color: #505357; }";
 
 
 
@@ -200,6 +220,28 @@ ThemeManager::ThemeManager() {
         "border-radius: 6px; "
         "padding: 6px; "
         "}";
+
+    lightStyles["SettingsButton"] =
+        "QPushButton, QRadioButton { "
+        "background-color: #F0F0F0; "
+        "color: #2B2B2B; "
+        "border: 2px solid #888; "
+        "border-radius: 6px; "
+        "padding: 12px 24px; "
+        "min-width: 180px; "
+        "} "
+        "QRadioButton::indicator { "
+        "width: 30px; "
+        "height: 30px; "
+        "border: 2px solid #888; "
+        "border-radius: 6px; "
+        "background-color: #FFFFFF; "
+        "} "
+        "QRadioButton::indicator:checked { "
+        "background-color: #000000; "
+        "border: 2px solid #000000; "
+        "} "
+        "QPushButton:hover, QRadioButton:hover { background-color: #DADADA; }";
 }
 
 
