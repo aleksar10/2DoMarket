@@ -2,15 +2,13 @@
 
 Task::Task() {
     name = "";
-    description = "";
     price = 0;
     completed = false;
     priority = false;
 }
 
-Task::Task(QString newName, QString newDescription, int newPrice) {
+Task::Task(QString newName, int newPrice) {
     name = newName;
-    description = newDescription;
     price = newPrice;
     completed = false;
     priority = false;
@@ -18,10 +16,6 @@ Task::Task(QString newName, QString newDescription, int newPrice) {
 
 QString Task::getName() {
     return name;
-}
-
-QString Task::getDescription() {
-    return description;
 }
 
 int Task::getPrice() {
@@ -38,10 +32,6 @@ bool Task::isPriority() {
 
 void Task::setName(QString& newName) {
     name = newName;
-}
-
-void Task::setDescription(QString& newDescription) {
-    description = newDescription;
 }
 
 void Task::setPrice(int newPrice) {

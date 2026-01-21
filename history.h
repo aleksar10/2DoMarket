@@ -25,10 +25,13 @@ private:
     QVector<HistoryRecord*> records;
 
 public:
+    History(QObject* parent = nullptr);
+
     void addPurchase(QVector<Task*> tasks);
     QVector<HistoryRecord*> getRecords();
-    //bool saveToDatabase(QString* path);
-    //bool loadFromDatabase(QString* path);
+
+    bool savePurchase(HistoryRecord* record, const QString& path);
+    bool loadFromDatabase(const QString& path);
 
 signals:
     void historyUpdated();

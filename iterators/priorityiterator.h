@@ -1,6 +1,7 @@
 #ifndef PRIORITYITERATOR_H
 #define PRIORITYITERATOR_H
 
+#include <QVector>
 #include "ITaskIterator.h"
 
 class PriorityIterator : public ITaskIterator {

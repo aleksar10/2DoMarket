@@ -1,5 +1,10 @@
 #include <QLabel>
 #include <QMessageBox>
+#include <QFile>
+#include <QJsonDocument>
+#include <QJsonArray>
+#include <QJsonObject>
+
 #include "carttab.h"
 #include "thememanager.h"
 
@@ -7,6 +12,10 @@ CartTab::CartTab(Cart* cart, Shop* shop, History* history, QWidget* parent)
     : QWidget(parent), cart(cart), shop(shop), history(history) {
     currentTheme = "dark";
     setupUi();
+
+    QString path = "cart.json";
+    loadFromJson(path);
+
     refreshUi();
 }
 void CartTab::setupUi() {
@@ -28,7 +37,12 @@ void CartTab::setupUi() {
     layout->addWidget(scrollArea);
     layout->addWidget(checkoutButton);
 
-    connect(cart, &Cart::cartUpdated, this, &CartTab::refreshUi);
+    connect(cart, &Cart::cartUpdated, this, [this]() {
+        refreshUi();
+        QString path = "cart.json";
+        saveToJson(path);
+    });
+
 }
 
 QWidget* CartTab::createCartTaskWidget(Task* task, int index) {
@@ -47,6 +61,9 @@ QWidget* CartTab::createCartTaskWidget(Task* task, int index) {
             shop->addTask(task);
         }
         refreshUi();
+
+        QString path = "cart.json";
+        saveToJson(path);
     });
     layout->addWidget(label);
     layout->addStretch();
@@ -92,6 +109,9 @@ void CartTab::checkout() {
     history->addPurchase(cart->getPurchased());
     cart->clear();
     refreshUi();
+
+    QString path = "cart.json";
+    saveToJson(path);
 }
 
 void CartTab::themeChanged(QString& theme) {
@@ -99,10 +119,54 @@ void CartTab::themeChanged(QString& theme) {
     refreshUi();
 }
 
+bool CartTab::loadFromJson(QString& path) {
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly)) return false;
+
+    QByteArray data = file.readAll();
+    file.close();
+
+    QJsonDocument doc = QJsonDocument::fromJson(data);
+    if (!doc.isArray()) return false;
+
+    QJsonArray tasksArray = doc.array();
+
+    cart->clear();
+
+    for (const QJsonValue& val : tasksArray) {
+        if (val.isObject()) {
+            QJsonObject obj = val.toObject();
+            Task* task = new Task(obj["name"].toString(), obj["price"].toDouble());
+            task->setPriority(obj["priority"].toBool());
+            task->setCompleted(obj["completed"].toBool());
+            cart->add(task);
+        }
+    }
+
+    refreshUi();
+    return true;
+}
+
 bool CartTab::saveToJson(QString& path) {
-    return false;
+    QJsonArray tasksArray;
+
+    for (Task* task : cart->getPurchased()) {
+        QJsonObject obj;
+        obj["name"] = task->getName();
+        obj["price"] = task->getPrice();
+        obj["priority"] = task->isPriority();
+        obj["completed"] = task->isCompleted();
+        tasksArray.append(obj);
+    }
+
+    QJsonDocument doc(tasksArray);
+    QFile file(path);
+    if (!file.open(QIODevice::WriteOnly))
+        return false;
+
+    file.write(doc.toJson());
+    file.close();
+    return true;
 }
-bool CartTab::loadFromJson(QString& path){
-    return false;
-}
+
 

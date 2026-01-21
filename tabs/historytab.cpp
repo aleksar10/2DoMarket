@@ -8,6 +8,9 @@ HistoryTab::HistoryTab(History* history, QWidget* parent)
     : QWidget(parent), history(history) {
     currentTheme = "dark";
     setupUi();
+
+    history->loadFromDatabase("history.db");
+
     refreshUi();
     connect(history, &History::historyUpdated, this, &HistoryTab::refreshUi);
 }

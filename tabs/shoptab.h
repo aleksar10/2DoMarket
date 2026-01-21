@@ -11,6 +11,10 @@
 #include <QSpinBox>
 #include <QCheckBox>
 #include <QComboBox>
+#include <QFile>
+#include <QJsonDocument>
+#include <QJsonArray>
+#include <QJsonObject>
 
 #include "task.h"
 #include "shop.h"

@@ -2,6 +2,7 @@
 #define PRICERANGEITERATOR_H
 
 #include "ITaskIterator.h"
+#include <QVector>
 
 class PriceRangeIterator : public ITaskIterator {
 private:

@@ -3,6 +3,7 @@
 
 #include "ITaskIterator.h"
 #include <QString>
+#include <QVector>
 
 class SubstringIterator : public ITaskIterator {
 private:
