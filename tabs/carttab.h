@@ -30,16 +30,15 @@ private:
     void setupUi();
     void refreshUi();
 
+    bool saveToJson(QString& path);
+    bool loadFromJson(QString& path);
+
 private slots:
     void checkout();
 
 public:
     CartTab(Cart* cart, Shop* shop, History* history, QWidget* parent = nullptr);
     void addTask(Task* task);
-
-    bool saveToJson(QString& path);
-    bool loadFromJson(QString& path);
-
     void themeChanged(QString& theme) override;
 };
 

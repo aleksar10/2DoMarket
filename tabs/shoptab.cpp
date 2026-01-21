@@ -185,16 +185,18 @@ void ShopTab::applyFilter(QString& text) {
         return;
     } else if (text == "Price Range...") {
         bool ok1, ok2;
-        double min = QInputDialog::getDouble(this, "Price Range", "Min Price:", 0, 0, 1e6, 2, &ok1);
-        double max = QInputDialog::getDouble(this, "Price Range", "Max Price:", 100, 0, 1e6, 2, &ok2);
-        if (!ok1 || !ok2) return;
+        int min = QInputDialog::getInt(this, "Price Range", "Min Price:", 0, 0, 100000, 1, &ok1);
+        int max = QInputDialog::getInt(this, "Price Range", "Max Price:", 100, 0, 100000, 1, &ok2);
+        if (!ok1 || !ok2)
+            return;
         iterator = createPriceRangeIterator(min, max);
     } else if (text == "Priority Tasks") {
         iterator = createPriorityIterator();
     } else if (text == "Name contains...") {
         bool ok;
         QString substring = QInputDialog::getText(this, "Filter by Name", "Contains substring:", QLineEdit::Normal, "", &ok);
-        if (!ok || substring.isEmpty()) return;
+        if (!ok || substring.isEmpty())
+            return;
         iterator = createSubstringIterator(substring);
     }
 

@@ -46,10 +46,10 @@ private:
     void refreshUi();
     void applyFilter(QString& type);
 
-public:
-    ShopTab(Shop* shop, Cart* cart, QWidget* parent = nullptr);
     bool saveToJson(QString& path);
     bool loadFromJson(QString& path);
+public:
+    ShopTab(Shop* shop, Cart* cart, QWidget* parent = nullptr);
     void themeChanged(QString& theme) override;
 
 public slots:
