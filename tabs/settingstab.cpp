@@ -13,6 +13,10 @@ SettingsTab::SettingsTab(Settings* settings, QWidget* parent)
     : QWidget(parent), settings(settings) {
     currentTheme = "dark";
     setupUi();
+
+    QString path = "settings.json";
+    loadFromJson(path);
+
     refreshUi();
 }
 
@@ -119,6 +123,11 @@ bool SettingsTab::loadFromJson(QString& path) {
 
         currentTheme = loadedTheme;
         refreshUi();
+
+        if (loadedTheme == "dark")
+            themeGroup->button(1)->setChecked(true);
+        else
+            themeGroup->button(0)->setChecked(true);
     }
 
     return true;

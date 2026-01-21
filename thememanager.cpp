@@ -112,6 +112,23 @@ ThemeManager::ThemeManager() {
         "} "
         "QPushButton:hover, QRadioButton:hover { background-color: #505357; }";
 
+    darkStyles["Menu"] =
+        "QMenu {"
+        "background-color: #3C3F41;"
+        "color: #E0E0E0;"
+        "border: 1px solid #555;"
+        "padding: 4px;"
+        "}"
+        "QMenu::item {"
+        "padding: 10px 20px;"
+        "border-radius: 6px;"
+        "}"
+        "QMenu::item:selected {"
+        "background-color: #505357;"
+        "}";
+
+
+
 
 
 
@@ -242,6 +259,23 @@ ThemeManager::ThemeManager() {
         "border: 2px solid #000000; "
         "} "
         "QPushButton:hover, QRadioButton:hover { background-color: #DADADA; }";
+
+    lightStyles["Menu"] =
+        "QMenu {"
+        "background-color: #F0F0F0;"
+        "color: #2B2B2B;"
+        "border: 1px solid #B0B0B0;"
+        "padding: 4px;"
+        "}"
+        "QMenu::item {"
+        "padding: 10px 20px;"
+        "border-radius: 6px;"
+        "}"
+        "QMenu::item:selected {"
+        "background-color: #DADADA;"
+        "}";
+
+
 }
 
 

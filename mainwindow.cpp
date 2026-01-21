@@ -22,6 +22,9 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
     settings->addObserver(this);
 
     setupUi();
+
+    QString settTheme = settings->getTheme();
+    settings->notifyObservers(settTheme);
 }
 
 void MainWindow::setupUi() {
@@ -44,11 +47,13 @@ void MainWindow::setupUi() {
     setupMenuButton();
     resize(1000, 1000);
     stackedWidget->setCurrentWidget(homeTab);
+
 }
 
 void MainWindow::themeChanged(QString& theme) {
     ThemeManager::instance().applyTheme(central, "Root", theme);
     ThemeManager::instance().applyTheme(menuButton, "Button", theme);
+    ThemeManager::instance().applyTheme(menuButton->menu(), "Menu", theme);
 }
 
 void MainWindow::setupTabs() {

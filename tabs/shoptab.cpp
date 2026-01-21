@@ -18,6 +18,10 @@ ShopTab::ShopTab(Shop* shop, Cart* cart, QWidget* parent)
     : QWidget(parent), shop(shop), cart(cart) {
     currentTheme = "dark";
     setupUi();
+
+    QString path = "tasks.json";
+    loadFromJson(path);
+
     refreshUi();
 }
 
@@ -26,7 +30,7 @@ void ShopTab::addTask() {
     QString name = QString("Task %1").arg(counter);
     QString desc = QString("Description %1").arg(counter);
     double price = 5.0 * counter;
-    Task* task = new Task(name, desc, price);
+    Task* task = new Task(name, price);
     shop->addTask(task);
     counter++;
     refreshUi();
@@ -62,8 +66,62 @@ ITaskIterator* ShopTab::createSubstringIterator(QString& substring) {
     return new SubstringIterator(shop->getTasks(), substring);
 }
 
-bool ShopTab::loadFromJson(QString& path) { return true; }
-bool ShopTab::saveToJson(QString& path) { return true; }
+bool ShopTab::loadFromJson(QString& path) {
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly)) return false;
+
+    QByteArray data = file.readAll();
+    file.close();
+
+    QJsonDocument doc = QJsonDocument::fromJson(data);
+    if (!doc.isArray()) return false;
+
+    QJsonArray tasksArray = doc.array();
+    shop->getTasks().clear();
+
+    for (const QJsonValue& val : tasksArray) {
+        if (val.isObject()) {
+            QJsonObject obj = val.toObject();
+            Task* task = new Task(obj["name"].toString(), obj["price"].toInt());
+            task->setPriority(obj["priority"].toBool());
+            task->setCompleted(obj["completed"].toBool());
+            shop->addTask(task);
+        }
+    }
+
+    refreshUi();
+    return true;
+}
+
+
+bool ShopTab::saveToJson(QString& path) {
+    QJsonArray tasksArray;
+
+    for (Task* task : shop->getTasks()) {
+        QJsonObject obj;
+        obj["name"] = task->getName();
+        obj["price"] = task->getPrice();
+        obj["priority"] = task->isPriority();
+        obj["completed"] = task->isCompleted();
+        tasksArray.append(obj);
+    }
+
+    QJsonDocument doc(tasksArray);
+    QFile file(path);
+    if (!file.open(QIODevice::WriteOnly))
+        return false;
+    file.write(doc.toJson());
+    file.close();
+    return true;
+}
+
+
+
+
+
+
+
+
 
 void ShopTab::themeChanged(QString& theme) {
     currentTheme = theme;
@@ -75,7 +133,7 @@ void ShopTab::setupUi() {
     mainLayout = new QVBoxLayout(this);
 
     topLayout = new QHBoxLayout();
-    addTaskButton = new QPushButton("➕ Add task to shop", this);
+    addTaskButton = new QPushButton("Add task to shop", this);
     topLayout->addWidget(addTaskButton, 0, Qt::AlignLeft);
 
     sortButton = new QPushButton("Sort", this);
@@ -107,7 +165,11 @@ void ShopTab::setupUi() {
     mainLayout->addWidget(scrollArea);
 
     connect(addTaskButton, &QPushButton::clicked, this, &ShopTab::addTask);
-    connect(shop, &Shop::shopUpdated, this, &ShopTab::refreshUi);
+    connect(shop, &Shop::shopUpdated, this, [this]() {
+        refreshUi();
+        QString path = "tasks.json";
+        saveToJson(path);
+    });
 
     connect(filterCombo, QOverload<int>::of(&QComboBox::activated), this, [this](int index) {
         QString text = filterCombo->itemText(index);
@@ -149,7 +211,6 @@ void ShopTab::applyFilter(QString& text) {
             scrollLayout->addWidget(createTaskWidget(task, index++));
         }
         scrollLayout->addStretch();
-        delete iterator;
     }
 }
 
@@ -200,19 +261,34 @@ QWidget* ShopTab::createTaskWidget(Task* task, int index) {
         priceLabel->setVisible(editing);
         priorityLabel->setVisible(editing);
         editBtn->setText(editing ? "Edit" : "Save");
+
         if (editing) {
             QString txt = nameEdit->text();
             task->setName(txt);
             task->setPrice(priceEdit->text().toInt());
             task->setPriority(priorityCheck->isChecked());
+
             nameLabel->setText(task->getName());
             priceLabel->setText(QString::number(task->getPrice()));
             priorityLabel->setText(task->isPriority() ? "!" : "");
+
+            QString path = "tasks.json";
+            saveToJson(path);
         }
     });
 
-    connect(addToCartBtn, &QPushButton::clicked, this, [this, index]() { addToCart(index); });
-    connect(deleteBtn, &QPushButton::clicked, this, [this, index]() { shop->removeTask(index); refreshUi(); });
+    connect(deleteBtn, &QPushButton::clicked, this, [=]() {
+        shop->removeTask(index);
+        refreshUi();
+        QString path = "tasks.json";
+        saveToJson(path);
+    });
+
+    connect(addToCartBtn, &QPushButton::clicked, this, [=]() {
+        addToCart(index);
+        QString path = "tasks.json";
+        saveToJson(path);
+    });
 
     layout->addWidget(priorityLabel);
     layout->addWidget(priorityCheck);

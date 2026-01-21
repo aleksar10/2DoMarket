@@ -2,28 +2,25 @@
 #define TASK_H
 
 #include <QString>
-#include <QJsonObject>
+#include <QObject>
 
 class Task {
 private:
     QString name;
-    QString description;
     int price;
     bool completed;
     bool priority;
 
 public:
     Task();
-    Task(QString name, QString description, int price);
+    Task(QString name, int price);
 
     QString getName();
-    QString getDescription();
     int getPrice();
     bool isCompleted();
     bool isPriority();
 
     void setName(QString& newName);
-    void setDescription(QString& newDescription);
     void setPrice(int newPrice);
     void setCompleted(bool completed);
     void setPriority(bool priority);
