@@ -10,8 +10,8 @@ struct HistoryRecord {
     QDateTime date;
     QVector<Task*> tasks;
 
-    double totalPrice() {
-        double sum = 0.0;
+    int totalPrice() {
+        int sum = 0;
         for (Task* task : tasks)
             sum += task->getPrice();
 

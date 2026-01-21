@@ -53,7 +53,7 @@ QWidget* HistoryTab::createHistoryWidget(HistoryRecord* record) {
     QLabel* dateLabel =
         new QLabel("Date: " + record->date.toString("yyyy-MM-dd HH:mm"));
     QLabel* priceLabel =
-        new QLabel("Price: " + QString::number(record->totalPrice(), 'f', 2));
+        new QLabel("Price: " + QString::number(record->totalPrice()));
 
     QPushButton* detailsBtn = new QPushButton("Details");
     QWidget* detailsWidget = new QWidget();
@@ -61,10 +61,10 @@ QWidget* HistoryTab::createHistoryWidget(HistoryRecord* record) {
 
     detailsWidget->setVisible(false);
 
-    for (auto* task : record->tasks) {
+    for (Task* task : record->tasks) {
         QLabel* taskLabel =
             new QLabel("- " + task->getName() +
-                       " (" + QString::number(task->getPrice(), 'f', 2) + ")");
+                       " (" + QString::number(task->getPrice()) + ")");
         detailsLayout->addWidget(taskLabel);
         ThemeManager::instance().applyTheme(taskLabel, "Label", currentTheme);
     }
