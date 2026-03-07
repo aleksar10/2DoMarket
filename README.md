@@ -15,7 +15,7 @@
 
 ## Download & Run
 
-1. Download the application from the [release page]
+1. Download the application from the [release page](https://github.com/aleksar10/2DoMarket/releases/tag/v1.0)
 2. Extract the contents of the ZIP archive to any folder of your choice.
 3. Run the `2DoMarket.exe` file to launch the application.
 
