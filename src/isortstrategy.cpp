@@ -1,0 +1,2 @@
+#include "isortstrategy.h"
+
